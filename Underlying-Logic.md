@@ -50,9 +50,9 @@ Pull Request: !
 
 Notice something missing? Our "Underlying Logic" is only as strong as our documentation. If you were involved in a significant architectural pivot or a complex bug fix that required deep reasoning, please add it here. Documenting your thought process today saves hours of frustration for the contributors of tomorrow. If you aren't sure if a decision is "important enough," err on the side of caution and document it!
 
-# Websocket based Frontend-Backend communication using commands
+# 1 Websocket based Frontend-Backend communication using commands
 
-## 1. Context & Problem Statement
+## 1.1 Context & Problem Statement
 
 Hyperion is a fast web-first DMX controller which uses modern web technologies to control stage lights.
 In later versions hyperion could be extended with a collaboration mode where many users can work on the same showfile.
@@ -61,7 +61,7 @@ Problem: Updates done on the UI (e.g. moving faders) must happen immideately. Al
 
 <img height="720" alt="image" src="https://github.com/user-attachments/assets/468a2b16-ceb9-4944-94b2-efffc1b14568" />
 
-## 2. Alternatives Considered
+## 1.2 Alternatives Considered
 
 Normal HTTP requests (e.g. POST, PUT, DELETE, GET) are too slow and require re-authentification with each request.
 
@@ -69,11 +69,11 @@ Option A: Custom Protocol. A custom protocol would allow hyperion to send as lit
 
 Option B: A dedicated websocket. Websockets are a common tool of the internet. Many applications use them and they are browser native. Websockets are also incredibly fast and allow updates on both sides.
 
-## 3. The Resolution (The Chosen Path)
+## 1.3 The Resolution (The Chosen Path)
 
 Option B was chosen as the main communication route from the frontend to the backend. For further development, hyperion uses `/dmx/engine` exclusively for Frontend-Backend communication. Due to the speed, using a websocket is prefered over a HTTP request. 
 
-## 4. Trade-offs & Consequences
+## 1.4 Trade-offs & Consequences
 
 One major tradeoff is the command routing. Normal HTTP requests can be handled using different REST-Endpoints, whereas the websocket must be able to handle **all** requests **efficiently**. Since all DMX procedures, updates etc are handled by one websocket, an efficient Routing must be implemented.
 
@@ -100,7 +100,7 @@ Procedure:
 
 
 
-## 5. The Underlying Logic
+## 1.5 The Underlying Logic
 
 Popular DMX Controllers all have their own "scripting language". Instead of the router, we could create our own hyperion language and send those in a simple string over the websocket. I actively want to avoid writing a custom interpreter for DMX commands. 
 
@@ -111,7 +111,7 @@ A custom language would add two layers of complexity:
 
 Using a websocket and well-defined JSONs, anyone can simply add functionalities using a decorator and a simple JSON schema without messing with a custom language. 
 
-## 6. Reference & Discussion
+## 1.6 Reference & Discussion
 
 To see the full technical debate and implementation details, refer to the original threads:
 
