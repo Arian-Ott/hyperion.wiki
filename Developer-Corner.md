@@ -1,4 +1,4 @@
-# Developer Corner
+# 0 What is this?
 
 This Section contains all information relevant for understanding hyperion, its architecture, tweaks and background.
 
