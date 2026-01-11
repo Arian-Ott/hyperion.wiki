@@ -41,3 +41,9 @@ Wash Moving Heads: Similar to static parcans, but with the added ability to move
 <img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/424bac05-7729-4425-8bce-60ff3f00ba34" />
 
 
+> [!Important]
+> For now you need to remember that you have two types of lights. One that can't move and one that can.
+
+# 3 Controlling light
+
+To control lig
